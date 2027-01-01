@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遺傳｜高中生物 B1 第二章</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>if(window.tailwind)tailwind.config={corePlugins:{preflight:false}}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--ink:#163c34;--muted:#526d65;--green:#08755a;--line:#d6e2da;--mint:#dff2df;--sand:#fff0cb}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8f2;color:var(--ink);font:17px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;border:0;background:none;padding:0}
+button:disabled{cursor:default;opacity:.38}
+button:not(:disabled):hover,select:hover{background-color:#e2eee5}
+:focus-visible{outline:3px solid #e39620;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+header,footer,.row,nav,.brand,.tools,.cluster,.switches,.controls{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between;padding:0 4vw;background:#fff}
+header{height:76px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:21px;line-height:1.25;white-space:nowrap}
+.brand i{display:grid;place-items:center;font-size:26px;width:43px;height:43px;border-radius:14px;background:var(--ink);color:#c1ed8e}
+.brand small{display:block;font-size:12px;color:var(--muted);letter-spacing:1px}
+nav button,#screen,.switches button,.controls button,footer button{border-radius:10px;font-weight:700;padding:9px 15px}
+nav button{font-size:16px}
+nav button[aria-current],.switches button[aria-pressed=true],.controls button[aria-pressed=true]{background:#e1f2e7;color:#006347}
+#screen{border:1px solid var(--line);font-size:15px}
+main{width:min(90%,1330px);margin:auto;min-height:calc(100svh - 286px);padding:clamp(20px,4vh,54px) 0;display:grid;grid-template-columns:40% 56%;gap:4%;align-items:center}
+body{padding-bottom:215px}
+.kicker{font-size:15px;font-weight:700;color:var(--green);letter-spacing:1px}
+.kicker:before{content:"";display:inline-block;width:28px;height:3px;vertical-align:middle;background:var(--green);margin-right:10px}
+h1{font-size:clamp(33px,3.35vw,56px);font-weight:850;letter-spacing:-.025em;line-height:1.26;margin:18px 0 22px;text-wrap:balance}
+article p{font-size:clamp(17px,1.43vw,23px);line-height:1.75;margin:12px 0;color:#354f46}
+article strong{color:var(--green)}
+.think{margin-top:24px;padding:5px 0 5px 18px;border-left:4px solid #efb546}
+.think b{font-size:15px;color:#925506}
+.think p{font-size:clamp(16px,1.27vw,20px);margin:3px 0}
+section{padding:clamp(18px,2vw,34px);background:white;border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 32px #193a2c08;min-width:0}
+section h2{font-weight:800;font-size:clamp(20px,1.65vw,28px);line-height:1.35}
+section h2 i{color:var(--green);margin-right:10px}
+section p{margin:12px 0 0}
+.row{justify-content:space-between;flex-wrap:wrap}
+.controls,.switches{flex-wrap:wrap;gap:7px}
+.switches,.controls{margin:18px 0}
+.controls button,.switches button,select{padding:7px 13px;border:1px solid var(--line);border-radius:10px;background:white;font-weight:700}
+select{color:var(--green);padding-right:8px}
+.controls button[aria-pressed=true],.switches button[aria-pressed=true]{border-color:#71b996}
+.visual{background:#f4f8f2;border-radius:17px;margin-top:18px;padding:20px}
+.caption,small{font-size:15px;color:var(--muted)}
+.result{background:#edf6ed;border-radius:12px;padding:12px 16px;margin:14px 0 0;font-weight:bold;color:#155b45}
+figure{margin:0}
+.plants{display:grid;grid-template-columns:42% 55%;gap:3%;align-items:center;margin:12px 0}
+.plants svg{width:100%;max-height:255px}
+table{width:100%;border-collapse:separate;border-spacing:5px;text-align:center}
+td,th{padding:8px 5px;border-radius:10px}
+th{font-weight:bold;color:var(--muted)}
+td{background:#eff5f1}
+.pun td{font-size:24px;font-weight:750;background:var(--mint);width:39%}
+.pun td.short{background:var(--sand)}
+td small{display:block;font-weight:500}
+.ratio{height:12px;display:flex;overflow:hidden;background:#edb84d;border-radius:12px;margin:7px 0}
+.ratio div{background:#22916b}
+#estimate .row{font-weight:bold}
+#estimate .row span+span{color:#995b04}
+.seed{display:inline-block;width:23px;height:23px;border:2px solid #be8829;background:#ffda63;border-radius:50%;box-shadow:inset -4px -3px #a063172b;vertical-align:middle}
+.wrinkle{border-radius:36% 67% 32% 60%;transform:rotate(25deg);border-style:dashed}
+.green{background:#8fc95a;border-color:#558535}
+.flow{text-align:center;font-size:clamp(20px,2vw,32px);font-weight:800;line-height:1.5;padding:22px 10px;background:#eff6ed;border-radius:16px}
+.flow em{color:#945705;font-size:.68em;font-style:normal}
+.hist{display:flex;height:160px;align-items:end;gap:4%;border-bottom:2px solid var(--muted);margin-top:36px}
+.hist div{width:11%;background:#47a782;border-radius:6px 6px 0 0;text-align:center}
+.hist b{position:relative;top:-29px}
+.hist+div{display:flex;justify-content:space-around}
+.explain{font-size:19px;font-weight:700}
+.answer{display:flex;align-items:center;text-align:left;gap:14px;width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);margin-top:12px}
+.answer b{display:grid;place-items:center;min-width:33px;height:33px;background:#eef3ef;border-radius:50%}
+.answer.right{background:#ddf3de;border-color:#249862}
+.answer.wrong{background:#fff0e5;border-color:#df8d51}
+.answer:disabled{opacity:1}
+footer{position:fixed;bottom:0;width:100%;height:66px;border-top:1px solid var(--line);z-index:50}
+footer button{font-size:16px}
+#next,#advance{color:white;background:var(--green);border-radius:11px;padding:9px 19px}
+#next:hover,#advance:hover{background:#054f41}
+#topics{font-size:16px;max-width:44vw}
+#count{font-variant-numeric:tabular-nums;font-weight:700}
+#progress{position:absolute;top:-2px;left:0;background:#269373;height:3px}
+#drawing-canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:45;pointer-events:none;touch-action:none}
+#floating-dock-wrapper{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:55;user-select:none;touch-action:none;width:max-content;max-width:98vw;font-size:13px;font-weight:700}
+.tools{background:white;box-shadow:0 7px 28px #17382c20;border:1px solid #cedbd0;border-radius:20px;gap:5px;padding:8px;justify-content:center;flex-wrap:wrap}
+.cluster{gap:2px}
+.tools button{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;gap:5px;line-height:1.2;min-width:43px;height:55px;padding:4px;border-radius:10px}
+.tools i{font-size:19px;height:20px}
+.tools button.active{background:var(--ink);color:#fff}
+#dock-drag-handle,#dock-minimized{cursor:grab}
+#dock-drag-handle,#fold{color:#60746d}
+.tools #reset{min-width:24px}
+#reset i{font-size:14px}
+#next-num-badge{position:absolute;top:0;right:1px;border-radius:20px;color:white;background:#b34b10;font-size:12px;min-width:17px;padding:1px 3px}
+.palette{display:flex;gap:6px;padding:6px}
+.palette button{min-width:21px;width:21px;height:21px;border-radius:50%;background:var(--tone)!important}
+.palette [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.size{display:grid;justify-items:center;line-height:1.1;gap:6px;margin:0 6px}
+#tool-size-slider{width:92px;accent-color:var(--green)}
+#shot{background:#08755a;color:white;min-width:52px}
+#dock-minimized{width:56px;height:56px;border-radius:50%;background:linear-gradient(140deg,#156450,#3671bd);color:white;box-shadow:0 4px 16px #172f3540}
+#dock-minimized i{display:block;font-size:19px}
+[hidden]{display:none!important}
+#floating-text-input-wrap,#magnifier-lens{position:fixed;z-index:54;background:#fff;border:3px solid var(--green);border-radius:18px;box-shadow:0 8px 26px #06251f26;padding:10px;max-width:94vw}
+#note{width:325px;max-width:82vw;border:0;outline:none;background:white;font-weight:700}
+#magnifier-lens{width:min(550px,92vw);padding:16px 22px;pointer-events:none}
+#magnifier-lens.round{width:min(430px,92vw,75vh);aspect-ratio:1;border-radius:50%;padding:min(55px,11vw,9vh)}
+#lensText{font-size:clamp(28px,3vw,36px);font-weight:900;line-height:1.4;max-height:42vh;overflow:auto;overflow-wrap:anywhere}
+#pin{font-size:14px;color:var(--green)}
+#closeLens,#lensText.locked{pointer-events:auto}
+.round #lensText{max-height:min(215px,32vh,40vw)}
+.magnifier-spotlight{outline:3px solid #edaa26;outline-offset:3px;background:#fff3ba!important;border-radius:6px}
+@media(max-height:810px) and (min-width:901px){
+ header{height:62px} main{min-height:calc(100vh - 235px);padding:16px 0;width:92%}
+ h1{font-size:clamp(30px,3vw,44px);margin:12px 0} article p{margin:8px 0;font-size:18px}
+ .think{margin-top:12px} section{padding:18px 22px}.plants svg{max-height:195px}
+ .controls,.switches,.plants{margin:9px 0}.visual{margin-top:10px;padding:12px}
+ td,th{padding:5px}.result{margin-top:8px;padding:8px 12px}body{padding-bottom:175px}
+}
+@media(max-width:1100px){.tools button{min-width:38px}nav{gap:2px}nav button{padding:9px;font-size:15px}#screen{padding:8px}header{padding:0 2vw}}
+@media(max-width:960px){
+ header{height:auto;padding:12px 4%;flex-wrap:wrap}nav{order:3;overflow:auto;width:100%;white-space:nowrap;justify-content:space-between}
+ main{display:block;min-height:0;width:92%;padding:20px 0}article{margin-bottom:20px}
+ h1{font-size:32px;margin:10px 0}h1 br{display:none}.think{margin-top:14px}
+ footer{padding:0 2%;gap:4px}footer button,#next{padding:9px}#count{display:none}
+ .tools{max-width:min(680px,98vw)}.round #lensText{max-height:min(34vw,30vh)}
+}
+@media(max-width:560px){
+ body{font-size:16px}header{gap:8px}nav button{font-size:13px;padding:7px 4px}nav{white-space:normal;align-items:stretch}nav button{flex:1;line-height:1.45}nav button:nth-child(3){flex:1.45}nav button span{display:block}
+ .plants{grid-template-columns:34% 64%;gap:2%}.pun td{font-size:19px}td small{font-size:13px}
+ td,th{padding:5px 2px}.controls{gap:5px}.controls select{font-size:15px;padding:6px}
+ section{padding:15px}section h2{font-size:20px}.tools{gap:3px;padding:5px;max-width:min(365px,98vw)}
+ .tools button{height:44px;min-width:35px;gap:3px;font-size:12px}.tools i{font-size:16px;height:17px}
+ .palette button{height:21px;min-width:21px}.tools .cluster{flex-wrap:wrap;justify-content:center}
+ .switches button{padding:6px 8px}#topics{font-size:14px}footer button{font-size:14px}.visual{padding:12px}
+}
+@media(max-height:500px){#floating-dock-wrapper{bottom:12px}.tools{max-height:95vh;overflow:auto;touch-action:pan-y}#dock-drag-handle{touch-action:none}}
+</style>
+</head>
+<body>
+<canvas id="drawing-canvas"></canvas>
+<header>
+ <div class="brand"><i class="fa-solid fa-dna"></i><div><small>高中生物 B1</small>第二章・遺傳</div></div>
+ <nav aria-label="章節"></nav>
+ <button id="screen" title="切換全螢幕"><i class="fa-solid fa-expand"></i> 全螢幕</button>
+</header>
+<main><article></article><section aria-live="polite"></section></main>
+<footer>
+ <div id="progress"></div><button id="prev">← 上一頁</button>
+ <div class="row"><span id="count"></span><select id="topics" aria-label="選擇主題"></select></div>
+ <button id="next">下一頁 →</button>
+</footer>
+<div id="floating-dock-wrapper" data-html2canvas-ignore>
+ <div class="tools" role="toolbar" aria-label="教學畫記">
+  <button id="dock-drag-handle"><i class="fa-solid fa-up-down-left-right"></i>移動</button>
+  <div class="cluster" id="pens"></div>
+  <button id="reset" title="數字重設回 1"><i class="fa-solid fa-rotate-left"></i>歸 1</button>
+  <div class="palette"></div>
+  <label class="size">尺寸 <output>100%</output><input id="tool-size-slider" type="range" min="0.5" max="2.5" step="0.1" value="1.0"></label>
+  <div class="cluster" id="actions"></div>
+  <button id="fold"><i class="fa-solid fa-minus"></i>收合</button>
+ </div>
+ <button id="dock-minimized" hidden><i class="fa-solid fa-wand-magic-sparkles"></i>工具</button>
+</div>
+<div id="floating-text-input-wrap" hidden data-html2canvas-ignore><input id="note" aria-label="文字標註" placeholder="輸入文字，按 Enter"></div>
+<div id="magnifier-lens" hidden><div class="row"><b id="pin"></b><button id="closeLens">✕ 收合</button></div><div id="lensText" class="text-3xl md:text-4xl font-black"></div></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const units=['2-1 性狀的遺傳','2-2 遺傳物質','2-3 基因轉殖技術及其應用','章末練習'];
+// 每一頁對應課本頁碼、問題、講解和互動內容。
+const lessons=[
+ [0,'分離律','58–64','高莖豌豆的後代，<br>怎麼會有矮莖？',
+ '孟德爾讓純品系高莖（TT）與矮莖（tt）豌豆雜交。第一子代全是高莖（Tt），自花授粉後，第二子代又出現了矮莖。',
+ '形成配子時，<strong>成對的等位基因會分離</strong>。Tt 產生帶 T 和帶 t 的配子各占一半。子代只要有 T 就是高莖，兩個都是 t 才是矮莖。',
+ '把一株親代換成 tt，能從後代判斷另一株高莖是 TT 還是 Tt 嗎？這就是測交的思路。',peaCross],
+ [0,'獨立分配律','65–68','種子顏色和形狀，<br>會一起遺傳嗎？',
+ '圓滑（R）對皺皮（r）為顯性，黃色（Y）對綠色（y）為顯性。當兩對基因獨立分配，RrYy 會形成 RY、Ry、rY、ry 四種等機率的配子。',
+ '<strong>染色體學說</strong>把法則連到減數分裂。第一次分裂時同源染色體分離，各對同源染色體的排列方向彼此獨立。',
+ '試著只看顏色或形狀。為什麼兩種分類方式都得到 3 比 1？同一染色體上相近的基因可能連鎖，不能一律套用此比例。',seeds],
+ [0,'ABO 血型','69–70','兩個人都是 A 型，<br>基因型一定相同嗎？',
+ '一般 ABO 模型中，族群有 Iᴬ、Iᴮ、i 三種等位基因，每個人只承接其中兩個。這叫做<strong>複等位基因遺傳</strong>。',
+ 'Iᴬ 和 Iᴮ 對 i 都是顯性。兩者同時存在時，紅血球表面同時有 A、B 抗原，稱為<strong>共顯性</strong>。ii 則沒有這兩種抗原。',
+ '選擇兩位 A 型親代。什麼組合下可能有 O 型子女？再試試 AB 型與 O 型。',bloodCross],
+ [0,'多基因遺傳','71–72','為什麼身高有<br>這麼多種差異？',
+ '身高受到許多基因和環境影響。多個基因共同影響一個性狀，稱為<strong>多基因遺傳</strong>。營養等環境差異也會影響表現型。',
+ '先用簡化模型思考。假設 AaBbCc 雙親的三對基因獨立分配，每個大寫等位基因都增加一單位，累計可從 0 到 6。',
+ '比較得到 3 個與 6 個大寫等位基因的機率。這個七級模型能直接預測某個人的身高嗎？',polygenic],
+ [0,'性聯遺傳','72–74','父親的 X 染色體<br>傳給了誰？',
+ '基因位在性染色體上時，遺傳方式可能與性別有關。以課本的<strong>紅綠色盲</strong>簡化模型為例，相關隱性等位基因位於 X 染色體。',
+ '以 Xᴺ 表示一般辨色等位基因，Xⁿ 表示隱性等位基因。XᴺXⁿ 為帶因者，XⁿY 只有一條 X，因此會表現此性狀。',
+ '「所有子女中為色盲兒子的機率」和「已知是兒子時為色盲的機率」有何不同？',sexLinked],
+ [1,'核酸與構造','75–80','DNA 和 RNA<br>差在哪裡？',
+ '染色體含有 DNA 和蛋白質。基因是具有功能的 DNA 片段。核酸由<strong>核苷酸</strong>串成，每個核苷酸含磷酸基、五碳醣和含氮鹼基。',
+ 'DNA 的兩股方向相反，糖與磷酸形成外側骨架，內側鹼基靠氫鍵互補配對。弗蘭克林的 X 光繞射研究為雙螺旋模型提供重要證據。',
+ '一段雙股 DNA 中，A 占全部鹼基的 30%。試算 G 占多少，再打開配對圖核對。',nucleic],
+ [1,'半保留複製','81','複製一次之後，<br>舊股去了哪裡？',
+ '細胞分裂前，DNA 需要先複製。兩條舊股分開後，各自作為模板，DNA 聚合酶依照互補配對原則合成新股。',
+ '每個新形成的 DNA 分子都含<strong>一股舊股和一股新股</strong>，這就是半保留複製。複製前後，每個雙股分子的遺傳資訊通常相同。',
+ '若只追蹤最初兩條舊股，經過兩輪複製，四個 DNA 分子中有幾個仍含最初的舊股？',replicate],
+ [1,'轉錄與轉譯','82–83','從基因到蛋白質，<br>訊息怎麼傳遞？',
+ '以編碼蛋白質的基因為例。<strong>轉錄</strong>時，RNA 聚合酶以 DNA 的一股為模板合成 RNA。模板上的 A 在 RNA 中對應 U。',
+ '<strong>轉譯</strong>時，核糖體沿著信使 RNA（mRNA）讀取訊息，依序連接胺基酸形成多肽。多肽經摺疊等過程後才能發揮功能。',
+ '比較複製和轉錄。兩者都用 DNA 當模板，產物和參與的酵素有何不同？',expression],
+ [2,'育種與重組 DNA','84–87','改變性狀，<br>有哪些途徑？',
+ '傳統雜交育種讓親代的遺傳組合重新搭配，再從後代選留具目標性狀的個體。基因轉殖則讓生物帶有引入的基因。',
+ '<strong>重組 DNA</strong> 指將不同來源的 DNA 片段組合在同一分子上。質體是細胞中可獨立複製的小型 DNA，課本以環狀質體說明載體的概念。',
+ '研究者看到帶螢光的細胞，可以直接推論這些細胞已經修復組織嗎？還需要哪些證據？',recombine],
+ [2,'應用與省思','88–91','一項新性狀，<br>誰受益？誰受影響？',
+ '基因轉殖生物可用於生產藥用蛋白質、改善作物特性或追蹤細胞。判斷一項應用時，先說清楚<strong>哪個性狀改變了</strong>，再討論效益與風險。',
+ '同一項改變可能影響生產者、消費者和生態系。產品標示有助於知情選擇，長期影響則需要持續蒐集證據。',
+ '挑一項案例，分別以消費者和生態研究者的角度，說出你最希望看到的資料。',cases],
+ [2,'延伸探究','92–95','看見現象後，<br>能下什麼結論？',
+ '麥克林塔克觀察玉米籽粒的色斑，提出部分遺傳因子能改變所在位置。這些<strong>轉位子</strong>可能影響其他基因的表現。',
+ '從觀察走向解釋時，先區分「看見了什麼」和「這能支持什麼」。同一個現象可能符合不只一種解釋。',
+ '如果兩種食品都能觀察到含 DNA 的物質，是否就能判斷哪一種是基因改造食品？',evidence],
+ [3,'章末練習','96–100','換你試試看！','','','',quiz]
+];
+const panel=$('section'), article=$('article');
+const heading=(icon,title)=>`<h2><i class="fa-solid fa-${icon}"></i>${title}</h2>`;
+function switches(names,paint){
+ const group=document.createElement('div');
+ group.className='switches';
+ const area=document.createElement('div');
+ panel.append(group,area);
+ names.forEach((label,i)=>{
+  const button=document.createElement('button');
+  button.textContent=label;
+  button.onclick=()=>{
+   for(const item of group.children)item.setAttribute('aria-pressed',item===button);
+   area.innerHTML=paint(i);
+  };
+  group.append(button);
+ });
+ group.firstChild.click();
+}
+function cross(options,initial,illustration,describe,stats){
+ const choices=options.map(g=>`<option>${g}</option>`).join('');
+ panel.innerHTML+=`<div class="controls"><select aria-label="親代一">${choices}</select> × <select aria-label="親代二">${choices}</select></div>
+ <div class="${illustration?'plants':''}">${illustration}<table class="pun" aria-label="配子與子代棋盤方格"></table></div><div id="estimate"></div>`;
+ const [a,b]=panel.querySelectorAll('select');
+ function update(){
+  const gametes=s=>s.match(/I[ᴬᴮ]|i|T|t/g);
+  const values=[];
+  const cols=gametes(a.value);
+  const row=gametes(b.value).map(y=>`<tr><th>${y}</th>${cols.map(x=>{
+   const g=[x,y].sort().join('');
+   values.push(g);
+   return `<td class="${g==='tt'?'short':''}">${g}<small>${describe(g)}</small></td>`;
+  }).join('')}</tr>`).join('');
+  panel.querySelector('table').innerHTML=`<tr><th>×</th><th>${cols[0]}</th><th>${cols[1]}</th></tr>${row}`;
+  $('#estimate').innerHTML=stats(values);
+ }
+ a.selectedIndex=initial[0];b.selectedIndex=initial[1];
+ a.onchange=b.onchange=update;update();
+}
+function peaCross(){
+ panel.innerHTML=heading('seedling','豌豆雜交模擬')+'<p class="caption">選擇兩株親代的基因型（如 Tt），觀察子代表現型（高莖或矮莖）。每格占 25%。</p>';
+ const plants=`<svg viewBox="0 0 230 236" role="img" aria-label="高莖與矮莖豌豆植株示意圖">
+ <defs>
+ <g id="leaf"><path d="M0 0Q-34 8 -47 -30Q-8 -37 0 0" fill="#64a65c"/><path d="M0 0L-34 -22" fill="none" stroke="#377748" stroke-width="1.6"/></g>
+ <g id="pair"><use href="#leaf"/><use href="#leaf" transform="scale(-.92 .89) translate(0 -11)"/></g>
+ <g id="flower"><path d="M0 0C-35 -5 -21 -32 -6 -24C4 -44 30 -25 16 -9L0 0" fill="#bfa6e2"/><path d="M0 0Q-23 -20 1 -14Q25 -24 14 -7Z" fill="#8757b3"/><circle cy="-7" r="4" fill="#fff1ac"/></g>
+ <g id="pod"><path d="M0 0Q27 19 4 62Q-17 28 0 0" fill="#458849"/><g fill="#afda68"><circle cx="2" cy="14" r="5"/><circle cx="3" cy="27" r="6"/><circle cx="3" cy="41" r="5"/></g></g>
+ </defs>
+ <rect width="230" height="236" rx="18" fill="#f4f8ed"/>
+ <circle cx="158" cy="49" r="25" fill="#ffecb6"/>
+ <ellipse cx="115" cy="192" rx="98" ry="8" fill="#d9e7cf"/>
+ <path d="M67 190Q72 142 62 100T73 37M166 190Q157 155 167 122M66 136Q42 122 29 140M164 158Q180 141 194 145M66 58Q96 33 107 50T96 55" fill="none" stroke="#39764b" stroke-linecap="round" stroke-width="4"/>
+ <use href="#pair" x="67" y="163"/><use href="#pair" x="62" y="103"/>
+ <use href="#pair" transform="translate(67 68) scale(.68)"/><use href="#pair" transform="translate(165 163) scale(.82)"/>
+ <use href="#flower" x="73" y="42"/><use href="#flower" x="167" y="126"/>
+ <use href="#pod" transform="translate(29 137) scale(.77)"/><use href="#pod" transform="translate(194 145) scale(.64)"/>
+ <g font-size="16" text-anchor="middle" font-weight="bold" fill="#234a35"><text x="66" y="221">高莖</text><text x="166" y="221">矮莖</text></g></svg>`;
+ cross(['TT','Tt','tt'],[1,1],plants,g=>g==='tt'?'矮莖':'高莖',values=>{
+  const t=values.filter(g=>g!=='tt').length*25;
+  return `<div class="row"><span>高莖 ${t}%</span><span>矮莖 ${100-t}%</span></div><div class="ratio"><div style="width:${t}%"></div></div><p class="caption">${t===75?'理論比為 3 比 1。孟德爾實際觀察到約 2.84 比 1。':'這是每個子代的理論機率。少量樣本的實際比例可能不同。'}</p>`;
+ });
+}
+function seeds(){
+ panel.innerHTML=heading('table-cells','RrYy × RrYy 的 16 種配子組合');
+ switches(['兩種性狀','只看形狀','只看顏色'],i=>{
+  const data=[[['圓滑黃',9,''],['圓滑綠',3,'green'],['皺皮黃',3,'wrinkle'],['皺皮綠',1,'green wrinkle']],[['圓滑',12,''],['皺皮',4,'wrinkle']],[['黃色',12,''],['綠色',4,'green']]][i];
+  return '<table><tr><th>表現型</th><th>組合數</th><th>機率</th></tr>'+data.map(([name,n,c])=>`<tr><td><i class="seed ${c}"></i> ${name}</td><td>${n}</td><td>${n}/16</td></tr>`).join('')+'</table><p class="result">'+['比例為 9：3：3：1。圓滑黃的機率為 3/4 × 3/4 = 9/16。','圓滑有 9 + 3 格，皺皮有 3 + 1 格。','黃色有 9 + 3 格，綠色有 3 + 1 格。'][i]+'</p>';
+ });
+}
+function bloodCross(){
+ const type=g=>g==='ii'?'O':g.includes('ᴬ')?(g.includes('ᴮ')?'AB':'A'):'B';
+ panel.innerHTML=heading('droplet','ABO 血型推演')+'<p class="caption">先選雙親基因型，觀察每一格的基因型與血型。</p>';
+ cross(['IᴬIᴬ','Iᴬi','IᴮIᴮ','Iᴮi','IᴬIᴮ','ii'],[1,3],'',g=>type(g)+' 型',v=>'<p class="result">'+['A','B','AB','O'].map(t=>t+' 型 '+v.filter(g=>type(g)===t).length*25+'%').join('　')+'</p>');
+}
+function polygenic(){
+ panel.innerHTML=heading('chart-column','64 個等機率組合')+'<p>橫軸為大寫等位基因的個數，柱上為組合數。</p><div class="visual"><div class="hist">'+[1,6,15,20,15,6,1].map(n=>`<div style="height:${n*5}%"><b>${n}</b></div>`).join('')+'</div><div><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div></div>';
+ switches(['中央','兩端'],i=>'<p class="result">'+['3 個共有 20/64，許多基因型都能達到同一總和。','0 個與 6 個各只有 1/64。真實身高還受環境影響。'][i]+'</p>');
+}
+function sexLinked(){
+ panel.innerHTML=heading('people-arrows','帶因母親 XᴺXⁿ × 父親 XᴺY');
+ switches(['所有子女','只看兒子','只看女兒'],i=>`<table><tr><th>父方 ＼ 母方</th><th>Xᴺ</th><th>Xⁿ</th></tr>
+ ${i===1?'':'<tr><th>Xᴺ</th><td>XᴺXᴺ<small>辨色正常</small></td><td>XᴺXⁿ<small>帶因者</small></td></tr>'}
+ ${i===2?'':'<tr><th>Y</th><td>XᴺY<small>辨色正常</small></td><td style="background:var(--sand)">XⁿY<small>紅綠色盲</small></td></tr>'}</table>
+ <p class="result">${['假設四格等機率，色盲兒子占所有子女的 1/4。','兒子的 X 來自母親，其中 1/2 為 XⁿY。','女兒都得到父親的 Xᴺ，其中 1/2 是帶因者。'][i]}</p>`);
+}
+function nucleic(){
+ panel.innerHTML=heading('dna','核酸比較');
+ switches(['比較表','配對圖與解答'],i=>i?
+ '<div class="flow" style="font-family:monospace;white-space:pre">5′ A G C T 3′<br>   ∥ ≡ ≡ ∥   <br>3′ T C G A 5′</div><p>圖中 A 與 T 之間有兩個氫鍵，G 與 C 之間有三個。</p><p class="result">若雙股中 A 占 30%，則 T 也占 30%。其餘 40% 由 G 和 C 平分，各占 20%。</p>':
+ '<table><tr><th>比較</th><th>DNA</th><th>RNA</th></tr><tr><th>五碳醣</th><td>去氧核糖</td><td>核糖</td></tr><tr><th>鹼基</th><td>A、<b>T</b>、C、G</td><td>A、<b>U</b>、C、G</td></tr><tr><th>常見構造</th><td>雙股螺旋</td><td>單股</td></tr><tr><th>功能舉例</th><td>儲存遺傳訊息</td><td>傳遞或解讀訊息</td></tr></table>');
+}
+function replicate(){
+ panel.innerHTML=heading('clone','追蹤最初的兩條 DNA 股')+'<p>深綠為最初的股，金色為後續合成的股。</p>';
+ switches(['複製前','第一輪後','第二輪後'],i=>{
+  const strand=old=>`<div style="background:${old?'#17644d':'#ffda7a'};color:${old?'white':'#694400'};border-radius:6px;font-size:15px;padding:2px">${old?'原始股':'後合成'}</div>`;
+  return '<div class="visual" style="display:flex;gap:10px">'+Array.from({length:2**i},(_,j)=>`<div style="text-align:center;flex:1">${strand(j<2)}<div>┆┆┆</div>${strand(i===0)}</div>`).join('')+'</div><p class="result">'+['一個 DNA 分子，兩股都是原始股。','兩個分子各保留一條原始股。','四個分子中仍有兩個含原始股，占 1/2。每個分子都保留上一輪的一股。'][i]+'</p>';
+ });
+}
+function expression(){
+ panel.innerHTML=heading('arrows-turn-right','遺傳訊息的流向');
+ switches(['轉錄','轉譯','比較複製'],i=>`<div class="flow">${['DNA <em>→ 轉錄 →</em> RNA','mRNA <em>→ 轉譯 →</em> 多肽','DNA <em>→ 複製 →</em> DNA'][i]}</div><p class="explain">${['RNA 聚合酶','核糖體','DNA 聚合酶'][i]}</p><p>${['以一股 DNA 為模板，依互補關係合成 RNA。RNA 中用 U 取代 T。','mRNA 上每三個鹼基組成一個密碼子。核糖體依序讀取，直到遇到終止訊號。','兩條 DNA 舊股都作為模板，各合成一股互補的新 DNA。'][i]}</p><p class="result">${['真核細胞的核基因在細胞核中轉錄。','真核細胞在細胞質的核糖體上進行轉譯。','複製保存遺傳資訊，轉錄與轉譯則讓資訊得以表現。'][i]}</p>`);
+}
+function recombine(){
+ panel.innerHTML=heading('circle-nodes','從來源看重組 DNA');
+ switches(['構造概念','名詞對照','螢光案例'],i=>[
+ '<div class="row visual"><svg width="142" height="142" viewBox="0 0 142 142" role="img" aria-label="環狀 DNA 中不同來源的片段"><circle cx="71" cy="71" r="52" fill="none" stroke="#177456" stroke-width="17"/><path d="M71 19A52 52 0 0 1 123 71" stroke="#e9a72a" stroke-width="17" fill="none"/></svg><div><b style="color:#177456">綠色部分</b><br>載體 DNA<br><b style="color:#925506">金色部分</b><br>另一來源的片段</div></div><p>圖示用不同顏色標出來源。整個環代表同一個重組 DNA 分子，色塊長度不代表真實比例。</p>',
+ '<table><tr><th>名詞</th><th>概念</th></tr><tr><th>目標基因</th><td>與所關注功能有關的基因</td></tr><tr><th>限制酶</th><td>能辨認特定序列並切割 DNA</td></tr><tr><th>DNA 連接酶</th><td>能連接 DNA 骨架上的缺口</td></tr><tr><th>載體</th><td>攜帶 DNA 片段的媒介</td></tr></table>',
+ '<div class="visual"><h3 class="explain">螢光標記能回答什麼？</h3><p>課本中的螢光豬案例，讓研究者能辨認帶有標記的移植細胞，追蹤它們的位置。</p></div><p class="result">看見螢光支持「標記存在」。要判斷組織是否修復，還要比較組織功能等獨立證據。</p>'
+ ][i]);
+}
+function cases(){
+ panel.innerHTML=heading('scale-balanced','從案例練習判讀');
+ const cases=[
+ ['藥用蛋白質','微生物可以生產特定蛋白質，提供藥物來源。','產品品質是否一致？','比較不同批次的品質檢驗資料。'],
+ ['抗蟲作物','減少特定害蟲造成的損失，也可能減少部分農藥用量。','是否影響非目標昆蟲？','比較種植前後的昆蟲種類和數量，也要有相似環境的對照資料。'],
+ ['觀賞螢光魚','螢光性狀帶來觀賞價值，能吸引消費者。','逸入野外後，會不會影響原生族群？','查看當地生態監測資料，評估競爭與族群變化。避免野放可降低暴露風險。']
+ ];
+ switches(['微生物','植物','動物'],i=>{
+  const [name,benefit,q,data]=cases[i];
+  return `<div class="visual"><h3 class="explain">${name}</h3><p>${benefit}</p></div><p class="explain">${q}</p><p>${data}</p>`;
+ });
+}
+function evidence(){
+ panel.innerHTML=heading('eye','觀察與推論');
+ switches(['玉米色斑','食品中的 DNA'],i=>i?
+ '<div class="visual"><h3 class="explain">觀察</h3><p>兩份植物性食品樣本都可見粗萃取所得的白色物質。</p></div><p>白色物質可能含有 DNA 和其他成分。即使確定含有 DNA，一般植物細胞本來就有 DNA。</p><p class="result">只有外觀不足以判定是否經過基因改造，還需要能區分來源的證據。</p>':
+ '<div class="visual"><h3 class="explain">觀察</h3><p>同一穗玉米的籽粒上，部分區域有色素，部分區域沒有。</p></div><p>若影響色素形成的基因在某個細胞恢復功能，該細胞的後代可能形成一片色斑。</p><p class="result">這是可檢驗的解釋。僅憑一張照片，仍無法確認色斑的成因。</p>');
+}
+const questions=[
+ [0,'Tt 與 tt 交配，每個子代成為矮莖的機率是多少？',['0%','25%','50%','100%'],2,'tt 只能提供 t，Tt 有一半機率提供 t，因此 tt 占一半。'],
+ [1,'兩對基因獨立分配。兩株 RrYy 雜交，皺皮綠色種子占多少？',['1/16','3/16','6/16','9/16'],0,'皺皮 rr 和綠色 yy 各占 1/4，兩者同時出現的機率為 1/16。'],
+ [2,'依一般 ABO 模型，IᴬIᴮ 與 ii 的子女可能有哪些血型？',['只有 AB 型','AB 型與 O 型','四種都有可能','A 型與 B 型'],3,'一方提供 Iᴬ 或 Iᴮ，另一方一定提供 i。'],
+ [3,'哪些因素較能解釋一群同齡學生的身高呈連續變化？',['只由一對等位基因決定','多個基因與環境共同影響','只取決於父親的身高','只有營養會影響'],1,'許多基因的影響加上營養等環境差異，使身高呈連續變化。'],
+ [4,'在本章的紅綠色盲模型中，母親 XᴺXⁿ、父親 XᴺY，已知子女是兒子，他為色盲的機率是多少？',['0%','25%','50%','100%'],2,'已知是兒子，他從父親得到 Y，母親傳出 Xⁿ 的機率是 1/2。'],
+ [5,'某雙股 DNA 的 G 占 18%，A 占多少？',['18%','32%','36%','64%'],1,'G 和 C 共占 36%，剩下 64% 由 A 和 T 平分。'],
+ [6,'一個雙股 DNA 複製一輪，兩個子分子各保留多少條原始股？',['各一條','各兩條','只有一個保留兩條','都沒有保留'],0,'半保留複製讓每條舊股都與一條新股配對。'],
+ [7,'哪個過程會把 mRNA 的訊息轉為胺基酸排列？',['複製','轉錄','減數分裂','轉譯'],3,'核糖體讀取 mRNA 上的密碼子，依序連接胺基酸。'],
+ [8,'下列哪項最符合重組 DNA 的概念？',['兩股 DNA 暫時分開','不同來源的 DNA 片段組成一個分子','蛋白質摺疊','RNA 與核糖體結合'],1,'重組 DNA 的重點是不同來源的 DNA 片段出現在同一分子上。'],
+ [9,'想了解抗蟲作物對非目標昆蟲的影響，哪項證據最直接？',['作物銷售量','農民對產品名稱的偏好','種植區與相似對照區的昆蟲長期調查','作物包裝上的圖案'],2,'有對照的長期觀察，較能區分族群自然波動和種植相關的變化。'],
+ [10,'在食品樣本中發現 DNA，單憑這項證據能判定什麼？',['樣本含有 DNA','一定是基因改造食品','一定沒有基因改造','可確認是哪個品種'],0,'一般作物和基因改造作物都含 DNA，單看有無 DNA 無法區分。']
+];
+let q=0,answers=[];
+function quiz(){
+ if(q===questions.length){
+  const missed=questions.filter((item,i)=>answers[i]!==item[3]);
+  article.innerHTML=`<div class="kicker">第二章　學習回顧</div><h1>答對 ${q-missed.length} / ${q} 題</h1><p>${missed.length?'點選複習主題回到講義，再從「章末練習」回來查看結果。':'每一題都答對了！試著用自己的話解釋，為什麼相同表現型可能有不同基因型。'}</p>`;
+  panel.innerHTML=heading('check','練習結果')+'<div class="switches">'+missed.map(([id])=>`<button onclick="go(${id})">${lessons[id][1]} ↗</button>`).join('')+'</div><button id="advance">再練一次 ↻</button>';
+  $('#advance').onclick=()=>{answers=[];q=0;quiz()};return;
+ }
+ const [id,prompt,choices,key,reason]=questions[q];
+ article.innerHTML=`<div class="kicker">章末練習　${q+1} / ${questions.length}</div><h1 style="font-size:clamp(26px,2.4vw,40px)">${prompt}</h1><p>單選題　·　${lessons[id][1]}</p>`;
+ panel.innerHTML=heading('pencil','選出一個答案')+choices.map((choice,i)=>`<button class="answer"><b>${'ABCD'[i]}</b><span>${choice}</span></button>`).join('');
+ const buttons=panel.querySelectorAll('.answer');
+ function mark(i){
+  answers[q]=i;
+  buttons.forEach(b=>b.disabled=true);
+  buttons[i].classList.add('wrong');buttons[key].className='answer right';
+  panel.insertAdjacentHTML('beforeend',`<p class="result">${i===key?'答對了！':'正解為 '+ 'ABCD'[key]+'。'}${reason}</p><div class="row" style="margin-top:12px"><button onclick="go(${id})">回看講義 ↗</button><button id="advance">${q===questions.length-1?'查看結果':'下一題'} →</button></div>`);
+  $('#advance').onclick=()=>{q++;clearBoard();quiz();scrollTo(0,0)};
+ }
+ buttons.forEach((button,i)=>button.onclick=()=>mark(i));
+ if(answers[q]!==undefined)mark(answers[q]);
+}
+let page=0;
+$('nav').innerHTML=units.map((u,i)=>`<button onclick="go(${lessons.findIndex(l=>l[0]===i)})">${i<3?u.replace(" "," <span>")+"</span>":u}</button>`).join('');
+$('#topics').innerHTML=lessons.map((l,i)=>`<option value="${i}">${String(i+1).padStart(2,'0')}　${l[1]}</option>`).join('');
+$('#topics').onchange=e=>go(Number(e.target.value));
+$('#prev').onclick=()=>go(page-1);
+$('#next').onclick=()=>go((page+1)%lessons.length);
+$('#screen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+if(!document.fullscreenEnabled)$('#screen').hidden=true;
+function go(i){
+ setMode('cursor');
+ page=i;
+ const [unit,topic,pages,title,p1,p2,task,render]=lessons[i];
+ document.querySelectorAll('nav button').forEach((b,n)=>b.toggleAttribute('aria-current',n===unit));
+ $('nav [aria-current]').scrollIntoView({block:'nearest',inline:'nearest'});
+ article.innerHTML=`<div class="kicker">${topic}　·　課本 p. ${pages}</div><h1>${title}</h1><p>${p1}</p><p>${p2}</p><div class="think"><b><i class="fa-regular fa-lightbulb"></i>　想一想</b><p>${task}</p></div>`;
+ panel.innerHTML='';render();
+ $('#topics').value=i;
+ $('#prev').disabled=!i;$('#next').textContent=i===lessons.length-1?'回首頁 ↺':'下一頁 →';
+ $('#count').textContent=(i+1)+' / '+lessons.length;
+ $('#progress').style.width=(i+1)*100/lessons.length+'%';
+ scrollTo(0,0);redrawAllStrokes();
+}
+// 畫記以各頁的文件座標保存，捲動時重繪可視區。
+const canvas=$('#drawing-canvas'),ctx=canvas.getContext('2d');
+const dock=$('#floating-dock-wrapper'),ball=$('#dock-minimized'),tools=$('.tools');
+const inputBox=$('#floating-text-input-wrap'),note=$('#note'),lens=$('#magnifier-lens');
+const boards=lessons.map(()=>({strokesHistory:[],next:1}));
+const colors={
+ yellow:['黃','#D97706','rgba(253,224,71,.28)'],red:['紅','#EA4335','rgba(252,165,165,.28)'],
+ green:['綠','#34A853','rgba(134,239,172,.28)'],blue:['藍','#4285F4','rgba(147,197,253,.28)'],
+ purple:['紫','#9333EA','rgba(216,180,254,.28)']
+};
+let mode='cursor',color='red',toolSizeScale=1,draft=null,anchor=null,isLensLocked=false;
+const clamp=(x,max)=>Math.max(0,Math.min(x,max));
+function place(el,x,y){
+ el.style.transform='none';el.style.bottom='auto';
+ el.style.left=clamp(x,innerWidth-el.offsetWidth)+'px';
+ el.style.top=clamp(y,innerHeight-el.offsetHeight)+'px';
+}
+function fitDock(){
+ if(!dock.style.left)return;
+ const r=dock.getBoundingClientRect();place(dock,r.x,r.y);
+}
+function fold(mini){
+ const r=dock.getBoundingClientRect();
+ tools.hidden=mini;ball.hidden=!mini;
+ place(dock,r.left+(r.width-dock.offsetWidth)/2,Math.min(r.top+(r.height-dock.offsetHeight)/2,innerHeight-dock.offsetHeight-78));
+}
+$('#fold').onclick=()=>fold(true);
+for(const handle of [$('#dock-drag-handle'),ball]){
+ let start;
+ handle.onpointerdown=e=>{
+  if(e.button!==0)return;
+  const r=dock.getBoundingClientRect();
+  start={x:e.clientX,y:e.clientY,left:r.left,top:r.top,moved:false};
+  handle.setPointerCapture(e.pointerId);
+ };
+ handle.onpointermove=e=>{
+  if(!start)return;
+  const dx=e.clientX-start.x,dy=e.clientY-start.y;
+  if(Math.hypot(dx,dy)>4)start.moved=true;
+  if(start.moved)place(dock,start.left+dx,start.top+dy);
+ };
+ handle.onpointercancel=()=>start=null;
+ handle.onpointerup=e=>{
+  if(start&&!start.moved&&handle===ball)fold(false);
+  start=null;
+ };
+}
+ball.onclick=e=>{if(e.detail===0)fold(false)};
+function addButton(group,id,icon,label,action){
+ const b=document.createElement('button');
+ b.id=id;b.title=label;
+ b.innerHTML=`<i class="fa-solid fa-${icon}"></i>${label}`;
+ if(!action)b.dataset.mode=id;
+ b.onclick=action||(()=>setMode(mode===id?'cursor':id));
+ $(group).append(b);
+}
+for(const spec of [['cursor','arrow-pointer','游標'],['pen','pen','畫筆'],['highlighter','highlighter','螢光筆'],['text','font','打字'],['rect','vector-square','方框'],['circle','circle-notch','圓框'],['arrow','arrow-up-right-from-square','箭頭'],['number','list-ol','數字']])addButton('#pens',...spec);
+$('#number').insertAdjacentHTML('beforeend','<b id="next-num-badge">1</b>');
+$('#reset').onclick=()=>{boards[page].next=1;redrawAllStrokes()};
+addButton('#actions','magnifier','magnifying-glass-plus','放大鏡');
+addButton('#actions','shape','circle','圓形',()=>{
+ const round=lens.classList.toggle('round');
+ $('#shape').innerHTML=round?'<i class="fa-solid fa-square"></i>長方形':'<i class="fa-solid fa-circle"></i>圓形';
+ positionLens();fitDock();
+});
+addButton('#actions','undo','rotate-left','復原',()=>{
+ const board=boards[page],last=board.strokesHistory.pop();
+ if(last?.mode==='number')board.next=last.n;
+ redrawAllStrokes();
+});
+addButton('#actions','eraser','eraser','橡皮擦');
+addButton('#actions','clear','trash-can','清除',clearBoard);
+addButton('#actions','shot','camera','截圖',capture);
+for(const [key,[label,tone]] of Object.entries(colors)){
+ const b=document.createElement('button');
+ b.title=label+'色';b.setAttribute('aria-label',b.title);b.dataset.color=key;
+ b.style.setProperty('--tone',key==='yellow'?'#f5c528':tone);
+ b.onclick=()=>selectColor(key);$('.palette').append(b);
+}
+function selectColor(key){
+ color=key;
+ for(const b of $('.palette').children)b.setAttribute('aria-pressed',b.dataset.color===color);
+ inputBox.style.borderColor=note.style.color=colors[color][1];
+}
+function setMode(key){
+ if(key==='highlighter'&&mode!=='highlighter')selectColor('yellow');
+ if(color==='yellow'&&['pen','text','rect','circle','arrow','number'].includes(key))selectColor('red');
+ mode=key;draft=null;inputBox.hidden=true;
+ const zoom=key==='magnifier';
+ canvas.style.pointerEvents=key==='cursor'||zoom?'none':'auto';
+ canvas.style.cursor=key==='text'?'text':'crosshair';
+ document.querySelectorAll('[data-mode]').forEach(b=>{
+  b.classList.toggle('active',b.id===key);b.setAttribute('aria-pressed',b.id===key);
+ });
+ clearLens();lens.hidden=$('#shape').hidden=!zoom;
+ if(zoom)positionLens();
+ fitDock();redrawAllStrokes();
+}
+function clearBoard(){
+ boards[page]={strokesHistory:[],next:1};draft=null;
+ inputBox.hidden=true;clearLens();redrawAllStrokes();
+}
+$('#tool-size-slider').oninput=e=>{
+ toolSizeScale=Number(e.target.value);
+ $('output').textContent=Math.round(toolSizeScale*100)+'%';
+ note.style.fontSize=26*toolSizeScale+'px';
+ if(!inputBox.hidden)place(inputBox,anchor.x,anchor.y-scrollY);
+};
+function point(e){return {x:e.clientX,y:e.clientY+scrollY}}
+function stroke(p){return {mode,scale:toolSizeScale,color,points:[p]}}
+canvas.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary)return;
+ const p=point(e);
+ if(mode==='text'){
+  anchor=p;note.value='';note.style.fontSize=26*toolSizeScale+'px';
+  inputBox.hidden=false;place(inputBox,p.x,p.y-scrollY);note.focus({preventScroll:true});return;
+ }
+ if(mode==='number'){
+  boards[page].strokesHistory.push({...stroke(p),n:boards[page].next++});
+ }else{
+  canvas.setPointerCapture(e.pointerId);draft=stroke(p);
+ }
+ redrawAllStrokes();
+};
+canvas.onpointermove=e=>{
+ if(!draft||!e.isPrimary)return;
+ if(['rect','circle','arrow'].includes(mode))draft.points[1]=point(e);
+ else draft.points.push(point(e));
+ redrawAllStrokes();
+};
+canvas.onpointerup=e=>{
+ if(!draft||!e.isPrimary)return;
+ canvas.onpointermove(e);
+ boards[page].strokesHistory.push(draft);draft=null;redrawAllStrokes();
+};
+canvas.onpointercancel=()=>{draft=null;redrawAllStrokes()};
+document.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ if(!inputBox.hidden&&(e.key==='Enter'||e.key==='Escape')){
+  e.preventDefault();
+  if(e.key==='Enter'&&note.value.trim())boards[page].strokesHistory.push({...stroke(anchor),text:note.value.trim()});
+  inputBox.hidden=true;redrawAllStrokes();return;
+ }
+ if(!e.target.matches('input:not([type=range]),select,textarea')&&e.key==='Escape')setMode('cursor');
+});
+function draw(s){
+ const k=s.scale,[a,b=a]=s.points,dx=b.x-a.x,dy=b.y-a.y;
+ const [,ink,light]=colors[s.color];
+ ctx.save();ctx.translate(a.x,a.y-scrollY);
+ ctx.globalCompositeOperation='source-over';ctx.strokeStyle=ctx.fillStyle=ink;
+ ctx.lineJoin=ctx.lineCap='round';ctx.lineWidth=5*k;ctx.textBaseline='middle';ctx.beginPath();
+ switch(s.mode){
+  case 'number':
+   ctx.arc(0,0,22*k,0,Math.PI*2);ctx.shadowBlur=7;ctx.shadowColor='#20382650';ctx.shadowOffsetY=3;
+   ctx.fill();ctx.shadowColor='transparent';ctx.lineWidth=3*k;ctx.strokeStyle='#fff';ctx.stroke();
+   ctx.fillStyle='#fff';ctx.font=`bold ${25*k}px sans-serif`;ctx.textAlign='center';ctx.fillText(s.n,0,1,35*k);break;
+  case 'text':{
+   ctx.font=`bold ${26*k}px sans-serif`;
+   const w=Math.min(innerWidth-8,ctx.measureText(s.text).width+30*k),h=46*k;
+   ctx.translate(clamp(a.x,innerWidth-w-4)-a.x,0);
+   ctx.roundRect(0,0,w,h,h/2);ctx.fillStyle='rgba(255,255,255,.94)';ctx.fill();
+   ctx.lineWidth=3*k;ctx.stroke();ctx.fillStyle=ink;ctx.fillText(s.text,15*k,h/2,w-30*k);break;
+  }
+  case 'rect':ctx.roundRect(0,0,dx,dy,10*k);ctx.stroke();break;
+  case 'circle':ctx.ellipse(dx/2,dy/2,Math.abs(dx/2),Math.abs(dy/2),0,0,Math.PI*2);ctx.stroke();break;
+  case 'arrow':{
+   const len=Math.hypot(dx,dy),head=Math.min(24*k,len);
+   ctx.rotate(Math.atan2(dy,dx));ctx.moveTo(0,0);ctx.lineTo(len-head*.65,0);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(len,0);ctx.lineTo(len-head,-head*.55);ctx.lineTo(len-head,head*.55);ctx.fill();break;
+  }
+  default:
+   if(s.mode==='highlighter'){ctx.strokeStyle=light;ctx.lineWidth=26*k}
+   if(s.mode==='eraser'){ctx.globalCompositeOperation='destination-out';ctx.lineWidth=32*k}
+   ctx.moveTo(0,0);
+   for(const p of s.points)ctx.lineTo(p.x-a.x,p.y-a.y);
+   ctx.stroke();
+ }
+ ctx.restore();
+}
+function redrawAllStrokes(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ const {strokesHistory,next}=boards[page];
+ for(const s of strokesHistory)draw(s);
+ if(draft)draw(draft);
+ $('#next-num-badge').textContent=next;
+ $('#undo').disabled=!strokesHistory.length;
+}
+function resize(){
+ const d=devicePixelRatio||1;
+ canvas.width=innerWidth*d;canvas.height=innerHeight*d;
+ ctx.setTransform(d,0,0,d,0,0);
+ fitDock();redrawAllStrokes();if(!lens.hidden)positionLens();
+}
+window.addEventListener('resize',resize);
+window.addEventListener('scroll',redrawAllStrokes);
+let spot=null,lensX=24,lensY=100;
+function clearLens(){
+ spot?.classList.remove('magnifier-spotlight');spot=null;isLensLocked=false;
+ $('#pin').textContent='點一下即可釘選';$('#lensText').textContent='移到文字上方';
+ $('#lensText').classList.remove('locked');
+}
+function positionLens(){
+ const x=lensX+20+lens.offsetWidth>innerWidth?lensX-lens.offsetWidth-20:lensX+20;
+ place(lens,x,lensY+16);
+}
+function showText(e){
+ if(mode!=='magnifier'||isLensLocked||!e.target.closest('main'))return;
+ const target=e.target.closest('p,li,td,th,h1,h2,h3,h4,a,pre,span,small,.flow');
+ if(target&&target!==spot){
+  spot?.classList.remove('magnifier-spotlight');spot=target;
+  $('#lensText').textContent=spot.innerText;spot.classList.add('magnifier-spotlight');
+ }
+ lensX=e.clientX;lensY=e.clientY;positionLens();
+}
+document.addEventListener('pointermove',showText);
+$('main').addEventListener('click',e=>{
+ if(mode!=='magnifier')return;
+ e.preventDefault();e.stopPropagation();
+ showText(e);isLensLocked=!isLensLocked;
+ $('#pin').textContent=isLensLocked?'📌 已鎖定位置':'點一下即可釘選';
+ $('#lensText').classList.toggle('locked',isLensLocked);
+},true);
+$('#closeLens').onclick=()=>setMode('cursor');
+async function capture(){
+ dock.style.opacity=0;
+ try{
+  const shot=await html2canvas(document.body,{scrollY:0,y:window.scrollY,width:innerWidth,height:innerHeight,scale:Math.max(2,devicePixelRatio),logging:false,
+   onclone(doc){
+    // 讓固定圖層與文件座標對齊，並將選單改成目前選項。
+    for(const selector of ['#drawing-canvas','footer','#magnifier-lens']){
+     const layer=doc.querySelector(selector);
+     layer.style.position='absolute';layer.style.top=($(selector).getBoundingClientRect().top+scrollY)+'px';
+     layer.style.bottom='auto';
+    }
+    for(const el of doc.querySelectorAll('select')){
+     const label=doc.createElement('span');label.textContent=el.selectedOptions[0].text;
+     label.style.cssText=`display:inline-block;box-sizing:border-box;width:${el.offsetWidth}px;height:${el.offsetHeight}px;font-size:${doc.defaultView.getComputedStyle(el).fontSize};font-weight:700;padding:6px 9px;border:1px solid #c4d8ca;border-radius:9px;white-space:nowrap;overflow:hidden`;
+     el.replaceWith(label);
+    }
+   }
+  });
+  const a=document.createElement('a');a.href=shot.toDataURL('image/png');a.download='遺傳-'+lessons[page][1]+'.png';a.click();
+ }catch(err){console.error(err);alert('無法截圖，請確認網路連線後重新載入。')}
+ finally{dock.style.opacity=1}
+}
+selectColor('red');resize();go(0);
+if(innerWidth<=960||innerHeight<580){fold(true);place(ball.parentElement,innerWidth-68,innerHeight-142)}
+</script>
+</body>
+</html>
