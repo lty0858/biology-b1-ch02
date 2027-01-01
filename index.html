@@ -548,7 +548,7 @@ document.addEventListener('keydown',e=>{
  if(!inputBox.hidden&&(e.key==='Enter'||e.key==='Escape')){
   e.preventDefault();
   if(e.key==='Enter'&&note.value.trim())boards[page].strokesHistory.push({...stroke(anchor),text:note.value.trim()});
-  inputBox.hidden=true;redrawAllStrokes();return;
+  note.blur();inputBox.hidden=true;redrawAllStrokes();return;
  }
  if(!e.target.matches('input:not([type=range]),select,textarea')&&e.key==='Escape')setMode('cursor');
 });
